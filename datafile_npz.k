@@ -1,7 +1,7 @@
 namespace datafile_npz;
 
 import std;
-import .internal.core;
+import .internal.datafile_npz_core;
 
 struct NpzArray {
     ok:            bool = false,
@@ -25,7 +25,7 @@ fn load_arrays(buf: const u8[:]) -> NpzArray {
     if buf.len < 10 {
         return NpzArray { ok: false, rc: 1, last_offset: buf.len, .. };
     }
-    if !core::has_npy_magic(buf) {
+    if !datafile_npz_core::has_npy_magic(buf) {
         return NpzArray { ok: false, rc: 2, last_offset: 0, .. };
     }
     let maj = buf[6] as i64;

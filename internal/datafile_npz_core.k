@@ -1,4 +1,4 @@
-namespace core;
+namespace datafile_npz_core;
 
 import std;
 
