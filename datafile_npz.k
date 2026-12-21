@@ -12,7 +12,7 @@ struct NpzArray {
     last_offset:   i64  = 0,
 }
 
-fn npz_diagnostic(rc: i64) -> const u8[:] {
+inline fn npz_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "truncated_npy_header"; }
     if rc == 2 { return "invalid_numpy_magic"; }
@@ -20,7 +20,7 @@ fn npz_diagnostic(rc: i64) -> const u8[:] {
     return "truncated_npy_descriptor_or_data";
 }
 
-fn load_arrays(buf: const u8[:]) -> NpzArray {
+inline fn load_arrays(buf: const u8[:]) -> NpzArray {
     // [0..6]=\x93NUMPY, [6]=major(1..3), [7]=minor(0), [8..10]=hdr_len LE
     if buf.len < 10 {
         return NpzArray { ok: false, rc: 1, last_offset: buf.len, .. };
